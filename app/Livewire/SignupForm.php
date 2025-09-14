@@ -4,6 +4,7 @@ namespace App\Livewire;
 
 use App\Models\User;
 use Livewire\Component;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 
 class SignupForm extends Component
@@ -36,20 +37,37 @@ class SignupForm extends Component
         $this->step--;
     }
 
-    public function register()
-    {
-        $this->validate(array_merge($this->rules[1], $this->rules[2]));
+public function register()
+{
+    $this->validate(array_merge($this->rules[1], $this->rules[2]));
+
+    try {
+        DB::beginTransaction();
 
         User::create([
             'name' => $this->name,
             'email' => $this->email,
             'password' => Hash::make($this->password),
-            'phone' => $this->phone,
+            // 'phone' => $this->phone,
         ]);
 
+        // You can add other related database operations here
+        // e.g., creating user profile, settings, etc.
+
+        DB::commit();
+
         session()->flash('success', 'Account created successfully! 🎉');
-        return redirect()->route('login'); // adjust route if needed
+        return redirect()->route('login');
+
+    } catch (\Exception $e) {
+        DB::rollBack();
+
+        // Optional: log error or show friendly message
+        session()->flash('error', 'Something went wrong! Please try again.');
+        // Optionally, you can dump the error for debugging
+        // dd($e->getMessage());
     }
+}
 
     public function render()
     {
