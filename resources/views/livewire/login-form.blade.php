@@ -1,9 +1,24 @@
 <div class="relative min-h-screen flex items-center justify-center">
     <livewire:motes :count="50" />
 
-    <div class="max-w-md mx-auto bg-gray-900 text-gray-100 shadow-xl rounded-2xl p-6">
+    <div class="mx-auto bg-gray-900 text-gray-100 shadow-xl rounded-2xl p-6">
         <div class="mb-8 text-center">
-            <h1 class="text-3xl font-bold">Welcome Back to <span class="text-5xl">Task Listerr</span></h1>
+            <h2 class="text-3xl font-bold">Welcome Back to</h2>
+            <h1 class="text-5xl font-bold inline-block">
+                <!-- Wrap each letter in a span -->
+                <span class="wave">T</span>
+                <span class="wave">a</span>
+                <span class="wave">s</span>
+                <span class="wave">k</span>
+                <span class="wave"> </span>
+                <span class="wave">L</span>
+                <span class="wave">i</span>
+                <span class="wave">s</span>
+                <span class="wave">t</span>
+                <span class="wave">e</span>
+                <span class="wave">r</span>
+                <span class="wave">r</span>
+            </h1>
         </div>
 
         <form wire:submit.prevent="login" class="space-y-4">

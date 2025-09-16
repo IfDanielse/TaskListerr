@@ -12,8 +12,7 @@ class SignupForm extends Component
     public $step = 1;
 
     // Form fields
-    public $email, $password, $password_confirmation;
-    public $name;
+    public $name, $email, $password, $password_confirmation;
 
     protected $rules = [
         1 => [
@@ -26,51 +25,46 @@ class SignupForm extends Component
         ],
     ];
 
-    public function nextStep()
-    {
+    public function nextStep(){
         $this->validate($this->rules[$this->step]);
         $this->step++;
     }
 
-    public function previousStep()
-    {
+    public function previousStep(){
         $this->step--;
     }
 
-public function register()
-{
-    $this->validate(array_merge($this->rules[1], $this->rules[2]));
+    public function register()
+    {
+        $this->validate(array_merge($this->rules[1], $this->rules[2]));
 
-    try {
-        DB::beginTransaction();
+        try {
+            DB::beginTransaction();
 
-        User::create([
-            'name' => $this->name,
-            'email' => $this->email,
-            'password' => Hash::make($this->password),
-            // 'phone' => $this->phone,
-        ]);
+            $user = User::create([
+                'name' => $this->name,
+                'email' => $this->email,
+                'password' => Hash::make($this->password),
+                // 'phone' => $this->phone,
+            ]);
 
-        // You can add other related database operations here
-        // e.g., creating user profile, settings, etc.
+            DB::commit();
 
-        DB::commit();
+            session()->flash('success', 'Account created successfully! 🎉');
+            return redirect()->route('login');
 
-        session()->flash('success', 'Account created successfully! 🎉');
-        return redirect()->route('login');
+        } catch (\Exception $e) {
+            DB::rollBack();
 
-    } catch (\Exception $e) {
-        DB::rollBack();
-
-        // Optional: log error or show friendly message
-        session()->flash('error', 'Something went wrong! Please try again.');
-        // Optionally, you can dump the error for debugging
-        // dd($e->getMessage());
+            // Optional: log error or show friendly message
+            session()->flash('error', 'Something went wrong! Please try again.');
+            // Optionally, you can dump the error for debugging
+            // dd($e->getMessage());
+        }
     }
-}
 
     public function render()
     {
-        return view('livewire.signup-form')->layout('layouts.app');
+        return view('livewire.signup-form')->layout('layouts.blank');
     }
 }

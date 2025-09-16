@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}"><head>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -19,8 +19,25 @@
     @livewireStyles
 </head>
 <body class="antialiased bg-gray-950 font-inter">
-    {{ $slot }}
+    <div class="flex">
+        <!-- Sidebar -->
+        <x-layout.side-nav />
 
+        <!-- Main Content Area -->
+        <div class="flex-1">
+            <!-- Top Nav -->
+            <x-layout.top-nav />
+
+            <!-- Page Content -->
+            <main class="p-6">
+                {{-- For classic Blade views --}}
+                @yield('content')
+
+                {{-- For Livewire components using <x-layouts.app> --}}
+                {{ $slot ?? '' }}
+            </main>
+        </div>
+    </div>
     @if (session()->has('success'))
         <x-flash-message type="success" :message="session('success')" />
     @endif

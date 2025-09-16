@@ -57,5 +57,9 @@
                 </div>
             </div>
         @endif
+        <p class="mt-6 text-center text-gray-400 text-sm">
+            Have an account?
+            <a href="{{ route('login') }}" class="text-blue-400 hover:underline font-medium">Login</a>
+        </p>
     </div>
 </div>
